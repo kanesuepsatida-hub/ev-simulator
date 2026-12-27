@@ -126,7 +126,7 @@ if(participantForm){
  });
 }
 // ระบบประเมิน: บันทึกใน localStorage หากเบราว์เซอร์อนุญาต มิฉะนั้นเก็บชั่วคราวในหน้านี้
-const SHEET_URL='https://script.google.com/macros/s/AKfycbz5LTJMHoaeeNmiUKum7AB4HlnYj0fimW1TWKoIAcvsZlpddaJBojLxeKeSelSY-O9Isg/exec'; // วาง URL ของ Web app (ลงท้าย /exec) ตรงนี้
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxQLsUqYapsDKLslc9DEn0hm27vjzEwlauM51aWSt1wmF8WId2GWw8ze1kVdRJhwibYJg/exec'; // วาง URL ของ Web app (ลงท้าย /exec) ตรงนี้
 let sharedRatings=[];
 async function loadShared(){if(!SHEET_URL)return;try{const d=await (await fetch(SHEET_URL,{cache:'no-store'})).json();if(!Array.isArray(d))throw 0;sharedRatings=d;renderRatings();}catch(e){$('ratingStorageNote').textContent='โหลดรายชื่อจากส่วนกลางไม่สำเร็จ กรุณารีเฟรชหน้า';}}
 let ratingMemory=[];
