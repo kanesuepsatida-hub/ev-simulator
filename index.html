@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EV Fuel Price Scenario Simulator: ทดลองแบบจำลอง OLS จากงานวิจัย Econ408 ด้วยข้อมูลสังเคราะห์">
+<title>EV Fuel Price Scenario Simulator | Econ408</title>
+<style>
+:root{--bg:#f5f9fd;--card:#fff;--ink:#24394f;--muted:#5d7389;--line:#dbe8f4;--blue:#3d6f9e;--blue2:#e7f2fc;--teal:#47776f;--amber:#946200;--shadow:0 12px 34px rgba(60,110,160,.08);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}button,input,select{font:inherit}.wrap{max-width:1180px;margin:auto;padding:24px 18px 50px}.hero{background:linear-gradient(125deg,#dbecfb,#bfdcf5);color:#24394f;border-radius:24px;padding:30px;box-shadow:var(--shadow)}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.78}.hero h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.18;margin:8px 0 12px}.hero p{max-width:780px;margin:0;color:#34506b}.pill{display:inline-flex;align-items:center;gap:7px;background:#fff2cf;color:#684800;border:1px solid #f0d68a;padding:6px 11px;border-radius:999px;font-size:.82rem;font-weight:700;margin-top:18px}.notice{margin:18px 0;background:#fff8e8;border:1px solid #f1d99d;color:#604b1b;border-radius:14px;padding:13px 16px;font-size:.92rem}.section-title{font-size:1.25rem;margin:28px 0 12px}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.card h2,.card h3{margin:0 0 12px}.field{margin:17px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:7px}.hint{font-size:.82rem;color:var(--muted);font-weight:400}.field select,.field input[type=number]{width:100%;border:1px solid #c7dbee;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--blue)}.range-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}.value{color:var(--blue);font-variant-numeric:tabular-nums}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer;transition:.15s}.btn-primary{background:#bcdaf5;color:#24394f;flex:1}.btn-secondary{background:#eaf3fb;color:#3a5874}.btn:hover{filter:brightness(.96);transform:translateY(-1px)}.error{display:none;color:#9d2525;background:#fff0f0;border:1px solid #f0baba;padding:9px 12px;border-radius:10px;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#f7fbfe;border:1px solid var(--line);border-radius:14px;padding:15px}.metric .label{font-size:.82rem;color:var(--muted)}.metric strong{display:block;font-size:1.55rem;line-height:1.25;margin:6px 0;font-variant-numeric:tabular-nums}.metric small{color:var(--muted)}.result-note{font-size:.85rem;color:var(--muted);margin:12px 0 0}.chart-wrap{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:15px;background:#fff}.chart-title{font-weight:750;margin:2px 4px 8px}.chart-wrap svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin:8px 4px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.table-wrap{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:540px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:700;background:#f7fbfe}.selected-row{background:#eaf4fd}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--blue2);color:var(--blue);font-size:.76rem;font-weight:700}.interpret{background:#f0f7fd;border-left:4px solid var(--blue);padding:14px;border-radius:10px;margin-top:14px}.muted{color:var(--muted)}.details{display:grid;grid-template-columns:1fr 1fr;gap:14px}.details .card{box-shadow:none}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f3f8fd;padding:12px;border-radius:10px;overflow-wrap:anywhere;font-size:.88rem}.footer{margin-top:30px;color:var(--muted);font-size:.84rem}.footer a{color:var(--blue)}.small{font-size:.82rem}.source-list{padding-left:20px}.source-list li{margin:7px 0}.status{font-size:.8rem;color:var(--teal);font-weight:700}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* หน้าเริ่มต้นและแบบประเมิน */
+.welcome-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eaf4fd,#bfdcf5)}
+.welcome-card{width:min(100%,520px);background:#fff;border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.welcome-eyebrow{color:#3d6f9e;font-size:.78rem;font-weight:800;letter-spacing:.12em}
+.welcome-card h1{font-size:clamp(1.7rem,5vw,2.25rem);line-height:1.2;margin:10px 0;color:#24394f}
+.welcome-card p{color:#5d7389}
+.welcome-field{margin:18px 0}.welcome-field label{display:block;font-weight:750;margin-bottom:7px}
+.welcome-field input{width:100%;border:1px solid #c7dbee;border-radius:11px;padding:13px;background:#fff;color:#24394f}
+.welcome-enter{width:100%;margin-top:8px;min-height:48px}
+.welcome-error{display:none;color:#9d2525;background:#fff0f0;border:1px solid #f0baba;border-radius:10px;padding:9px 12px}
+body:not(.simulator-started) .wrap{display:none}
+.participant-line{margin-top:14px;font-size:.88rem;color:#34506b}
+.rating-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.rating-stat{background:#f7fbfe;border:1px solid var(--line);border-radius:12px;padding:13px}
+.rating-stat strong{display:block;font-size:1.35rem}
+.rating-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.rating-controls select,.rating-comment{border:1px solid #c7dbee;border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.rating-comment{width:100%;min-height:86px;resize:vertical}
+.rating-history{padding-left:20px}.rating-history li{margin:8px 0;color:var(--muted)}
+@media(max-width:480px){.welcome-card{border-radius:18px}.rating-grid{grid-template-columns:1fr 1fr}}
+
+@media(max-width:850px){.grid{grid-template-columns:1fr}.details{grid-template-columns:1fr}.wrap{padding:14px 12px 35px}.hero{padding:23px 20px}}@media(max-width:480px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:11px}.metric strong{font-size:1.2rem}.actions{flex-direction:column}.hero{border-radius:18px}}
+.score-row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:10px}
+.score-btn{border:1px solid var(--line);border-radius:10px;background:#f7fbfe;color:var(--ink);font-weight:800;padding:12px 0;cursor:pointer}
+.score-btn[aria-pressed=true]{background:#bcdaf5;border-color:#3d6f9e;color:#24394f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid #b5d3ee;background:var(--blue2);border-radius:999px;padding:6px 10px;font-size:.84rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip span{background:#bcdaf5;color:#24394f;border-radius:999px;padding:1px 9px;font-weight:700}
+.list-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.raters table{min-width:720px}.raters td:last-child,.raters th:last-child{text-align:left}
+@media(max-width:600px){.score-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="welcome-screen" id="welcomeScreen" aria-label="ลงทะเบียนผู้ทดลองใช้งาน">
+  <form class="welcome-card" id="participantForm">
+    <div class="welcome-eyebrow">ECON408 · DECISION SUPPORT SYSTEM</div>
+    <h1>ยินดีต้อนรับสู่ EV Fuel Price Scenario Simulator</h1>
+    <p>กรุณากรอกข้อมูลผู้ทดลองใช้งานก่อนเข้าสู่ระบบจำลอง</p>
+    <div class="welcome-field"><label for="participantName">ชื่อ–นามสกุล *</label><input id="participantName" name="participantName" type="text" placeholder="กรอกชื่อ–นามสกุล" autocomplete="name" required></div>
+    <div class="welcome-field"><label for="participantId">รหัสนักศึกษา *</label><input id="participantId" name="participantId" type="text" inputmode="numeric" placeholder="กรอกรหัสนักศึกษา" required></div>
+<div class="welcome-field"><label for="participantUni">มหาวิทยาลัย *</label><input id="participantUni" name="participantUni" type="text" placeholder="กรอกชื่อมหาวิทยาลัย" required></div>
+    <p class="welcome-error" id="participantError" role="alert"></p>
+    <button class="btn btn-primary welcome-enter" id="enterSimulator" type="submit">เริ่มทดลองใช้งาน → เข้าสู่ระบบจำลอง</button>
+    <p class="small" style="margin:14px 0 0">เมื่อบันทึกคะแนน ชื่อและรหัสจะแสดงในรายชื่อผู้ประเมิน</p>
+  </form>
+</section>
+<main class="wrap">
+<header class="hero"><div class="eyebrow">ECON408 · DECISION SUPPORT SYSTEM</div><h1>EV Fuel Price<br>Scenario Simulator</h1><p>เครื่องมือทดลองแบบจำลองความสัมพันธ์ระหว่างราคาน้ำมันแก๊สโซฮอล์ 95 กับการจดทะเบียนรถยนต์ BEV แบรนด์จีน ภายใต้ช่วงมาตรการ EV 3.0 และ EV 3.5</p><div class="participant-line" id="participantDisplay" style="display:none"></div></header>
+
+<h2 class="section-title">ทดลองปรับสมมติฐาน</h2>
+<div class="grid">
+<section class="card" aria-label="Input panel"><h2>Input Panel</h2><p class="muted small">เลือกสถานการณ์และปรับตัวแปร จากนั้นกดคำนวณเพื่อดูผลลัพธ์</p>
+<div class="field"><label for="scenario">สถานการณ์ของแบบจำลอง</label><select id="scenario"><option value="IDEAL">Ideal · สถานการณ์พื้นฐาน</option><option value="REALISTIC" selected>Realistic · สถานการณ์สมจริงตามชุดจำลอง</option><option value="ADVERSE">Adverse · สถานการณ์ที่มีข้อจำกัด</option></select><div class="hint">เลือกชุดค่าสัมประสิทธิ์จากรายงาน</div></div>
+<div class="field"><label for="policy">ช่วงนโยบาย</label><select id="policy"><option value="BASE">ช่วงฐาน (ไม่ใช่ EV 3.0 / EV 3.5)</option><option value="EV30" selected>มาตรการ EV 3.0</option><option value="EV35">มาตรการ EV 3.5</option></select><div class="hint">ตัวแปรหุ่นของช่วงอื่นจะกำหนดเป็นศูนย์</div></div>
+<div class="field"><label for="oil">ราคาน้ำมันแก๊สโซฮอล์ 95 <span class="value" id="oilOut">30.00 บาท/ลิตร</span></label><input id="oil" type="range" min="20" max="40" step="0.1" value="30"><div class="range-meta"><span>20 บาท</span><span>40 บาท</span></div><div class="hint">ช่วงปรับเป็นขอบเขตทดลองของหน้าเว็บ ไม่ใช่การระบุช่วงราคาจริงในอดีตหรือปัจจุบัน</div></div>
+<div class="field"><label for="z">ตัวแปรควบคุม Z <span class="value" id="zOut">1.53</span></label><input id="z" type="range" min="0.5" max="2.5" step="0.01" value="1.53"><div class="range-meta"><span>0.50</span><span>2.50</span></div><div class="hint">ในชุดข้อมูลสังเคราะห์ใช้แทนอัตราดอกเบี้ยนโยบาย แต่ยังต้องยืนยันนิยามและหน่วยจากข้อมูลจริงก่อนนำไปใช้</div></div>
+<div class="actions"><button class="btn btn-primary" id="run">Run Simulation</button><button class="btn btn-secondary" id="reset">Reset to Default</button></div><div class="error" id="error" role="alert"></div><p class="status" id="runStatus" aria-live="polite">พร้อมคำนวณ</p></section>
+<section class="card" aria-label="Results dashboard"><h2>Results Dashboard</h2><p class="muted small" id="scenarioLabel">ผลจากสถานการณ์ REALISTIC · EV 3.0</p>
+<div class="metrics"><div class="metric"><div class="label">ค่าที่คำนวณได้บนสเกล log</div><strong id="logResult">—</strong><small>ln(REG + 1)</small></div><div class="metric"><div class="label">ค่าจำลองจำนวนรถ</div><strong id="regResult">—</strong><small>Model-implied value (คัน)</small></div><div class="metric"><div class="label">ผลส่วนเพิ่มของ OIL</div><strong id="slopeResult">—</strong><small>ผลต่อ ln(REG + 1) ต่อ 1 บาท/ลิตร</small></div><div class="metric"><div class="label">p-value ของผลส่วนเพิ่ม</div><strong id="pResult">—</strong><small>HAC · จากผลรายงาน</small></div></div>
+<p class="result-note">ค่าจำลองจำนวนรถคำนวณจาก exp(ค่าบนสเกล log) − 1 และยังไม่ได้ปรับอคติจากการแปลง log กลับ จึงไม่ควรเรียกเป็นค่าพยากรณ์ยอดจดทะเบียนจริง</p>
+<div class="interpret" id="interpretation">กด Run Simulation เพื่อแสดงคำอธิบายผลลัพธ์ของสถานการณ์ที่เลือก</div>
+<div class="chart-wrap"><div class="chart-title">เปรียบเทียบผลลัพธ์ตามช่วงนโยบาย</div><svg id="chart" viewBox="0 0 720 330" role="img" aria-label="กราฟค่าจำลองตามราคาน้ำมัน แยกตามช่วงนโยบาย"></svg><div class="legend"><span><i class="dot" style="background:#8b93a0"></i>ช่วงฐาน</span><span><i class="dot" style="background:#3d6f9e"></i>EV 3.0</span><span><i class="dot" style="background:#6a9c86"></i>EV 3.5</span></div><p class="muted small">เส้นแสดงค่าจำลองจากสมการเมื่อเปลี่ยนราคาน้ำมัน โดยตรึง Z ตามค่าที่เลือก ไม่ใช่ข้อมูลจดทะเบียนจริง</p></div>
+<h3 style="margin:20px 0 4px">ตารางเปรียบเทียบช่วงนโยบาย</h3><div class="table-wrap"><table><thead><tr><th>ช่วงนโยบาย</th><th>ผลส่วนเพิ่ม OIL</th><th>p-value HAC</th><th>ค่าจำลอง (คัน)</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="interpret"><strong>Wald Test: EV 3.0 เทียบกับ EV 3.5</strong><div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px"><span id="waldValue">p-value: —</span><strong id="waldConclusion">—</strong></div><p class="small muted" id="waldExplain">ใช้ทดสอบว่าค่าสัมประสิทธิ์ปฏิสัมพันธ์ของสองช่วงนโยบายเท่ากันหรือไม่</p></div>
+</section></div>
+<h2 class="section-title">แบบจำลองและข้อมูลที่ใช้</h2><div class="details"><section class="card"><h3>สมการคำนวณ</h3><div class="formula">ln(REG + 1) = β₀ + β₁OIL + β₂EV30 + β₃EV35 + β₄(OIL×EV30) + β₅(OIL×EV35) + β₆Z</div><p class="small muted">ช่วงฐาน: β₁ · EV 3.0: β₁ + β₄ · EV 3.5: β₁ + β₅</p><h3 style="margin-top:18px">นิยามตัวแปร</h3><ul class="small"><li><b>REG:</b> จำนวนจดทะเบียนใหม่ของ BEV แบรนด์จีน (คัน)</li><li><b>OIL:</b> ราคาขายปลีกแก๊สโซฮอล์ 95 (บาท/ลิตร)</li><li><b>EV30 / EV35:</b> ตัวแปรหุ่นช่วงมาตรการ</li><li><b>Z:</b> ตัวแปรควบคุม (ใช้แทนอัตราดอกเบี้ยนโยบายในข้อมูลจำลอง)</li></ul></section>
+<section class="card"><h3>แหล่งที่มาของพารามิเตอร์</h3><p class="small">ค่าสัมประสิทธิ์ทั้งสามชุดนำมาจากตารางผล OLS ในบทที่ 4 ของรายงาน Econ408 ซึ่งประมาณจากข้อมูลสังเคราะห์รายเดือน 60 เดือน (ม.ค. 2021–ธ.ค. 2025) โดยชุด Adverse ใช้ได้ 58 เดือนเนื่องจาก REG หายไป 2 เดือน</p><p class="small">p-value ของผลส่วนเพิ่มและ Wald Test แสดงตามผลที่รายงานไว้ในบทที่ 5 ไม่ได้คำนวณใหม่เมื่อผู้ใช้เปลี่ยน Input เพราะการเปลี่ยน OIL หรือ Z ไม่ได้ทำให้การประมาณค่าสัมประสิทธิ์เดิมเปลี่ยนไป</p><p class="small"><b>ข้อควรระวัง:</b> ค่าสัมประสิทธิ์ในตารางรายงานถูกปัดเศษ 4 ตำแหน่ง ผลคำนวณในเว็บไซต์จึงใช้ค่าที่แสดงและอาจต่างเล็กน้อยจากผลคำนวณด้วยค่าความละเอียดเต็ม</p></section></div>
+
+
+<h2 class="section-title">แบบประเมินการใช้งานระบบ</h2>
+<section class="card" aria-label="แบบประเมินเว็บไซต์">
+  <h3>ให้คะแนนความพึงพอใจ (1–10)</h3>
+  <div class="score-row" id="scoreRow" role="group" aria-label="คะแนน 1 ถึง 10"></div>
+  <p class="muted small" id="scoreText">คะแนนที่เลือก: ยังไม่ได้เลือก</p>
+  <label for="ratingComment"><b>คอมเมนต์สั้น ๆ</b></label><textarea id="ratingComment" class="rating-comment" maxlength="200" placeholder="เช่น กราฟสวย เข้าใจง่าย..."></textarea>
+  <div class="actions"><button class="btn btn-primary" id="saveRating" type="button">บันทึกคะแนนรอบนี้</button></div>
+  <p class="muted small" id="ratingStorageNote" role="status">ประวัติเก็บไว้ในเบราว์เซอร์และอุปกรณ์นี้เท่านั้น</p>
+</section>
+<section class="card raters" style="margin-top:18px" aria-label="รายชื่อผู้ประเมิน">
+  <div class="list-head"><h3>รายชื่อผู้ประเมิน &amp; ประวัติคะแนน (<span id="ratingCount">0</span> รายการ)</h3><button class="btn btn-secondary" id="downloadRatings" type="button">ดาวน์โหลด CSV คะแนน</button></div>
+  <p class="muted small">คะแนนเฉลี่ย: <strong id="ratingAverage">—</strong></p>
+  <div class="chips" id="ratingChips"></div>
+  <div class="table-wrap"><table><thead><tr><th>#</th><th>วันเวลา</th><th>ชื่อ–นามสกุล</th><th>รหัสนักศึกษา</th><th>โหมด</th><th>คะแนน</th><th>คอมเมนต์</th></tr></thead><tbody id="ratingHistory"></tbody></table></div>
+</section>
+<footer class="footer"><p><b>ผู้พัฒนา:</b> นักศึกษารายวิชา Econ408 Research Method in Economics</p><p><b>เอกสารอ้างอิงหลัก:</b> รายงานวิจัย Econ408 บทที่ 1–5 (บทที่ 4 ผลการวิเคราะห์ข้อมูล และบทที่ 5 สรุปผลการศึกษา อภิปรายผล และข้อเสนอแนะ)</p><p>แหล่งข้อมูลที่ระบุในรายงานเพื่อการจัดทำข้อมูลจริงในอนาคต: <a href="https://web.dlt.go.th/statistics/" target="_blank" rel="noopener">กรมการขนส่งทางบก</a> · <a href="https://www.eppo.go.th/energy-statistics/petroleum-price-statistic/" target="_blank" rel="noopener">สำนักงานนโยบายและแผนพลังงาน</a> · <a href="https://www.boi.go.th/upload/content/EV%203.5.pdf" target="_blank" rel="noopener">เอกสาร EV 3.5 ของ BOI</a></p><p>© Econ408 · เว็บไซต์สาธิตการคำนวณด้วยข้อมูลสังเคราะห์</p></footer>
+</main>
+<script>
+'use strict';
+const MODELS={
+ IDEAL:{b:[4.3063,-0.0264,-0.5835,-0.3934,0.0311,0.0352,0.4119],p:{BASE:0.000159,EV30:0.787862,EV35:0.323435},wald:0.8194166},
+ REALISTIC:{b:[3.0509,0.0255,0.0974,1.1830,0.0005,-0.0250,0.5249],p:{BASE:0.001061,EV30:0.009924,EV35:0.948246},wald:0.1185591},
+ ADVERSE:{b:[4.4829,-0.0190,0.7136,1.1668,-0.0003,0.0112,-0.2592],p:{BASE:0.145318,EV30:0.523019,EV35:0.657541},wald:0.7212564}
+};
+const $=id=>document.getElementById(id);const fmt=(x,d=4)=>Number(x).toFixed(d);const comma=x=>Math.round(x).toLocaleString('en-US');
+function calc(m,oil,z,policy){const b=m.b;const ev30=policy==='EV30'?1:0;const ev35=policy==='EV35'?1:0;const log=b[0]+b[1]*oil+b[2]*ev30+b[3]*ev35+b[4]*oil*ev30+b[5]*oil*ev35+b[6]*z;const slope=b[1]+b[4]*ev30+b[5]*ev35;const reg=Math.exp(log)-1;return {log,slope,reg};}
+function policyName(p){return p==='BASE'?'ช่วงฐาน':p==='EV30'?'EV 3.0':'EV 3.5';}
+function renderChart(model,z,oil){const svg=$('chart');const colors={BASE:'#8b93a0',EV30:'#3d6f9e',EV35:'#6a9c86'};const keys=['BASE','EV30','EV35'];const xs=Array.from({length:9},(_,i)=>20+i*2.5);const W=720,H=330,L=68,R=18,T=18,B=48;let all=[];keys.forEach(k=>xs.forEach(x=>all.push(calc(model,x,z,k).reg)));let min=Math.min(...all),max=Math.max(...all);if(!Number.isFinite(min)||!Number.isFinite(max)){svg.innerHTML='<text x="20" y="40">ไม่สามารถสร้างกราฟได้</text>';return;}let pad=(max-min)*.12||1;min=Math.max(0,min-pad);max+=pad;const X=x=>L+(x-20)/20*(W-L-R);const Y=y=>T+(max-y)/(max-min)*(H-T-B);let out='';for(let i=0;i<5;i++){let y=T+i*(H-T-B)/4,val=max-i*(max-min)/4;out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e2edf7"/><text x="${L-10}" y="${y+4}" text-anchor="end" font-size="11" fill="#65798e">${comma(val)}</text>`;}xs.filter((x,i)=>i%2===0).forEach(x=>{out+=`<text x="${X(x)}" y="${H-20}" text-anchor="middle" font-size="11" fill="#65798e">${x.toFixed(0)}</text>`;});out+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle" font-size="11" fill="#65798e">ราคาน้ำมัน (บาท/ลิตร)</text>`;keys.forEach(k=>{let pts=xs.map(x=>`${X(x)},${Y(calc(model,x,z,k).reg)}`).join(' ');out+=`<polyline points="${pts}" fill="none" stroke="${colors[k]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;let c=calc(model,oil,z,k);out+=`<circle cx="${X(oil)}" cy="${Y(c.reg)}" r="5" fill="${colors[k]}" stroke="white" stroke-width="2"/>`;});svg.innerHTML=out;}
+function run(){const scenario=$('scenario').value,policy=$('policy').value,oil=Number($('oil').value),z=Number($('z').value);const err=$('error');err.style.display='none';if(!Number.isFinite(oil)||oil<20||oil>40||!Number.isFinite(z)||z<.5||z>2.5){err.textContent='กรุณาตรวจสอบ Input ให้อยู่ในช่วงที่กำหนด';err.style.display='block';return;}const model=MODELS[scenario],r=calc(model,oil,z,policy),p=model.p[policy];if(!Number.isFinite(r.reg)||r.reg<0){err.textContent='ผลคำนวณอยู่นอกช่วงที่ระบบรองรับ กรุณาปรับ Input';err.style.display='block';return;}$('logResult').textContent=fmt(r.log,4);$('regResult').textContent=comma(r.reg);$('slopeResult').textContent=(r.slope>=0?'+':'')+fmt(r.slope,4);$('pResult').textContent=p<.001?'< 0.001':fmt(p,4);$('scenarioLabel').textContent=`ผลจากสถานการณ์ ${scenario} · ${policyName(policy)}`;const direction=r.slope>0?'เป็นบวก':r.slope<0?'เป็นลบ':'ใกล้ศูนย์';const sig=p<.05?'มีนัยสำคัญทางสถิติที่ระดับ 0.05 ตามผลรายงาน':'ยังไม่มีนัยสำคัญทางสถิติที่ระดับ 0.05 ตามผลรายงาน';$('interpretation').innerHTML=`<b>การอ่านผล:</b> ผลส่วนเพิ่มของราคาน้ำมันในช่วง${policyName(policy)} มีค่า <b>${fmt(r.slope,4)}</b> ซึ่งเป็นความสัมพันธ์ทิศทาง${direction} โดยผลทดสอบจากรายงาน ${sig} (p-value = ${p<.001?'ต่ำกว่า 0.001':fmt(p,4)}). การตีความนี้เป็นผลภายใต้ข้อมูลสังเคราะห์ ไม่ใช่ข้อสรุปจากข้อมูลจริง`;
+const names=['BASE','EV30','EV35'];$('comparison').innerHTML=names.map(k=>{const c=calc(model,oil,z,k),pv=model.p[k];return `<tr class="${k===policy?'selected-row':''}"><td>${policyName(k)} ${k===policy?'<span class="tag">เลือกอยู่</span>':''}</td><td>${c.slope>=0?'+':''}${fmt(c.slope,4)}</td><td>${pv<.001?'< 0.001':fmt(pv,4)}</td><td>${comma(c.reg)}</td></tr>`}).join('');$('waldValue').textContent='p-value: '+fmt(model.wald,4);$('waldConclusion').textContent=model.wald<.05?'พบความแตกต่างอย่างมีนัยสำคัญ':'ยังไม่พบความแตกต่างอย่างมีนัยสำคัญ';$('waldExplain').textContent=model.wald<.05?'ปฏิเสธสมมติฐานว่าค่าสัมประสิทธิ์ปฏิสัมพันธ์ EV 3.0 และ EV 3.5 เท่ากัน ณ ระดับ 0.05':'ยังไม่มีหลักฐานเพียงพอที่จะปฏิเสธสมมติฐานว่าค่าสัมประสิทธิ์ปฏิสัมพันธ์ EV 3.0 และ EV 3.5 เท่ากัน ณ ระดับ 0.05';renderChart(model,z,oil);$('runStatus').textContent='คำนวณสำเร็จ · ผลลัพธ์เป็นค่าจำลองจากสมการ OLS';}
+function reset(){ $('scenario').value='REALISTIC';$('policy').value='EV30';$('oil').value='30';$('z').value='1.53';
+ syncLabels();run();$('runStatus').textContent='คืนค่าเริ่มต้นแล้ว';}
+
+// ลงทะเบียนก่อนเข้าใช้งาน โดยไม่ให้ข้อจำกัดของ sessionStorage ขัดขวางการเปลี่ยนหน้า
+const participantForm=$('participantForm');
+if(participantForm){
+ participantForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  const name=$('participantName').value.trim();
+  const studentId=$('participantId').value.trim();const university=$('participantUni').value.trim();
+  const error=$('participantError');
+  if(!name||!studentId||!university){error.textContent='กรุณากรอกชื่อ–นามสกุล รหัสนักศึกษา และมหาวิทยาลัยให้ครบถ้วน';error.style.display='block';return;}
+  error.style.display='none';
+  $('participantDisplay').textContent='ผู้ทดลองใช้งาน: '+name+' · รหัสนักศึกษา: '+studentId;
+  $('participantDisplay').style.display='block';
+  document.body.classList.add('simulator-started');
+  $('welcomeScreen').style.display='none';
+  window.scrollTo(0,0);
+ });
+}
+// ระบบประเมิน: บันทึกใน localStorage หากเบราว์เซอร์อนุญาต มิฉะนั้นเก็บชั่วคราวในหน้านี้
+const SHEET_URL='https://script.google.com/macros/s/AKfycbw95j6B9Fbw7kCyRiW-2AhHo0KTWoHJbb671eb0lHqL9Jhl5w4GblPnhvJd44wJ2w5ktA/exec'; // วาง URL ของ Web app (ลงท้าย /exec) ตรงนี้
+let sharedRatings=[];
+async function loadShared(){if(!SHEET_URL)return;try{const d=await (await fetch(SHEET_URL,{cache:'no-store'})).json();if(!Array.isArray(d))throw 0;sharedRatings=d;renderRatings();}catch(e){$('ratingStorageNote').textContent='โหลดรายชื่อจากส่วนกลางไม่สำเร็จ กรุณารีเฟรชหน้า';}}
+let ratingMemory=[];
+function readRatings(){if(SHEET_URL)return sharedRatings.slice();try{const v=localStorage.getItem('econ408_ev_ratings_v2');ratingMemory=v?JSON.parse(v):[];if(!Array.isArray(ratingMemory))ratingMemory=[];}catch(e){ratingMemory=ratingMemory||[];}return ratingMemory;}
+function writeRatings(items){ratingMemory=items;try{localStorage.setItem('econ408_ev_ratings_v2',JSON.stringify(items));$('ratingStorageNote').textContent='ประวัติเก็บไว้ในเบราว์เซอร์และอุปกรณ์นี้เท่านั้น ไม่ได้ส่งไปรวมเป็นฐานข้อมูลกลาง';}catch(e){$('ratingStorageNote').textContent='เบราว์เซอร์ไม่อนุญาตให้บันทึกถาวร ประวัตินี้จะอยู่จนกว่าจะปิดหรือรีเฟรชหน้านี้';}}
+function renderRatings(){const items=readRatings();const e=v=>escapeHtml(v||'-');$('ratingCount').textContent=items.length;$('ratingAverage').textContent=items.length?(items.reduce((a,x)=>a+Number(x.score),0)/items.length).toFixed(2)+'/10':'—';
+$('ratingChips').innerHTML=items.map(x=>`<div class="chip">${e(x.name)} <span>${e(x.studentId)}</span> <b>${Number(x.score)}/10</b></div>`).join('');
+$('ratingHistory').innerHTML=items.length?items.map((x,i)=>`<tr><td>${i+1}</td><td>${e(x.date)}</td><td>${e(x.name)}</td><td>${e(x.studentId)}</td><td>${e(x.mode)}</td><td><b>${Number(x.score)}/10</b></td><td>${e(x.comment)}</td></tr>`).join(''):'<tr><td colspan="7">ยังไม่มีการประเมิน</td></tr>';}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let selectedScore=null;
+function setScore(n){selectedScore=n;document.querySelectorAll('.score-btn').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===n));$('scoreText').textContent='คะแนนที่เลือก: '+(n??'ยังไม่ได้เลือก');}
+for(let n=1;n<=10;n++){const b=document.createElement('button');b.type='button';b.className='score-btn';b.textContent=n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setScore(n));$('scoreRow').appendChild(b);}
+$('saveRating').addEventListener('click',async()=>{if(selectedScore===null){$('ratingStorageNote').textContent='กรุณาเลือกคะแนน 1–10 ก่อนบันทึก';return;}const item={score:selectedScore,comment:$('ratingComment').value.trim(),name:$('participantName').value.trim(),studentId:$('participantId').value.trim(),university:$('participantUni').value.trim(),mode:$('scenario').value,date:new Date().toLocaleString('th-TH')};
+if(SHEET_URL){const btn=$('saveRating'),note=$('ratingStorageNote');btn.disabled=true;note.textContent='กำลังส่งคะแนน...';try{const res=await (await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(item)})).json();if(!res.ok)throw 0;note.textContent='ส่งคะแนนเรียบร้อยแล้ว ขอบคุณค่ะ';$('ratingComment').value='';setScore(null);await loadShared();}catch(e){note.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่';}btn.disabled=false;return;}
+const items=readRatings();items.push(item);writeRatings(items);$('ratingComment').value='';setScore(null);renderRatings();});
+$('downloadRatings').addEventListener('click',()=>{const items=readRatings();const rows=[['คะแนน','ความคิดเห็น','ชื่อ','รหัสนักศึกษา','วันที่','โหมด'],...items.map(x=>[x.score,x.comment,x.name,x.studentId,x.date,x.mode])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Econ408_rating_history.csv';a.click();URL.revokeObjectURL(url);});
+renderRatings();
+if(SHEET_URL){$('ratingStorageNote').textContent='ชื่อ รหัส คะแนน และคอมเมนต์จะถูกส่งไปเก็บที่ส่วนกลาง และแสดงให้ผู้ใช้เว็บคนอื่นเห็น';loadShared();}
+
+function syncLabels(){$('oilOut').textContent=Number($('oil').value).toFixed(2)+' บาท/ลิตร';$('zOut').textContent=Number($('z').value).toFixed(2);}
+['oil','z'].forEach(id=>$(id).addEventListener('input',syncLabels));$('run').addEventListener('click',run);$('reset').addEventListener('click',reset);['scenario','policy'].forEach(id=>$(id).addEventListener('change',()=>{$('runStatus').textContent='มีการเปลี่ยน Input · กด Run Simulation เพื่อคำนวณใหม่';}));syncLabels();run();
+</script></body></html>
